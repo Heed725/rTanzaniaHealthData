@@ -34,18 +34,39 @@ tanzania_health <- function(indicator = "SP.DYN.LE00.IN", start_year = 2000,
   records <- response[[2L]]
   if (!is.data.frame(records)) stop("Unexpected response from the World Bank API.", call. = FALSE)
 
+  n <- NROW(records)
+  country <- .wb_response_column(records, "country", "value", n)
+  indicator_name <- .wb_response_column(records, "indicator", "value", n)
+
   values <- suppressWarnings(as.numeric(records$value))
   out <- data.frame(
-    country = as.character(records$country.value), iso3 = as.character(records$countryiso3code),
-    indicator = indicator, indicator_name = as.character(records$indicator.value),
-    year = suppressWarnings(as.integer(records$date)), value = values,
-    unit = .catalogue_unit(indicator, "world_bank"), source = "World Bank",
-    last_updated = as.character(response[[1L]]$lastupdated), stringsAsFactors = FALSE
+    country = country,
+    iso3 = as.character(records$countryiso3code),
+    indicator = rep(indicator, n),
+    indicator_name = indicator_name,
+    year = suppressWarnings(as.integer(records$date)),
+    value = values,
+    unit = rep(.catalogue_unit(indicator, "world_bank"), n),
+    source = rep("World Bank", n),
+    last_updated = rep(as.character(response[[1L]]$lastupdated), n),
+    stringsAsFactors = FALSE
   )
   if (drop_na) out <- out[!is.na(out$value), , drop = FALSE]
   out <- out[order(out$year), , drop = FALSE]
   rownames(out) <- NULL
   .new_health_data(out, "World Bank Indicators API", indicator)
+}
+
+.wb_response_column <- function(records, parent, child, n = NROW(records)) {
+  nested <- records[[parent]]
+  if (is.data.frame(nested) && child %in% names(nested))
+    return(as.character(nested[[child]]))
+
+  flattened <- paste(parent, child, sep = ".")
+  if (flattened %in% names(records))
+    return(as.character(records[[flattened]]))
+
+  rep(NA_character_, n)
 }
 
 .catalogue_unit <- function(code, source) {
