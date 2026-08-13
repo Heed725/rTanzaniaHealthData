@@ -3,7 +3,7 @@
 \title{Retrieve Tanzania health indicators from the World Bank}
 \usage{
 tanzania_health(indicator = "SP.DYN.LE00.IN", start_year = 2000,
-  end_year = as.integer(format(Sys.Date(), "%Y")), drop_na = TRUE)
+  end_year = as.integer(format(Sys.Date(), "\%Y")), drop_na = TRUE)
 }
 \arguments{
 \item{indicator}{A World Bank indicator code.}
