@@ -1,0 +1,7 @@
+export(health_catalogue)
+export(health_summary)
+export(tanzania_health)
+export(who_health)
+S3method(print,tz_health_data)
+importFrom(jsonlite,fromJSON)
+importFrom(utils,URLencode)

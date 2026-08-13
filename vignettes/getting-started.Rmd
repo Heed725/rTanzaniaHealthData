@@ -1,0 +1,34 @@
+---
+title: "Getting started with rTanzaniaHealthData"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with rTanzaniaHealthData}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+The package provides one catalogue and two retrieval interfaces. Start by
+searching the catalogue without making a network request.
+
+```{r}
+library(rTanzaniaHealthData)
+health_catalogue(search = "immunization")
+```
+
+World Bank calls return one national time series. WHO calls can return several
+records per year because sex, age, or other disaggregations may be present.
+
+```{r, eval=FALSE}
+data <- tanzania_health("SH.IMM.MEAS", 2000, 2023)
+health_summary(data)
+
+who <- who_health("WHOSIS_000001", 2000, 2022)
+head(who)
+```
+
+Check the `unit`, `source`, and disaggregation columns before interpreting or
+combining indicators. API values can be revised by their publishers.

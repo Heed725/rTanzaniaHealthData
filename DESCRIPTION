@@ -1,0 +1,20 @@
+Package: rTanzaniaHealthData
+Title: Access and Analyse Tanzania Health Data
+Version: 0.1.0
+Authors@R: person("Hemed", "Lungo", role = c("aut", "cre"), email = "heed725@users.noreply.github.com")
+Description: Provides a simple, reproducible interface for retrieving and
+    analysing national health indicators for Tanzania from the World Bank
+    Indicators API and the World Health Organization Global Health
+    Observatory. Includes a curated indicator catalogue, tidy outputs,
+    validation helpers, and summary methods suitable for teaching, research,
+    dashboards, and public-health reporting.
+License: MIT + file LICENSE
+URL: https://github.com/Heed725/rTanzaniaHealthData
+BugReports: https://github.com/Heed725/rTanzaniaHealthData/issues
+Encoding: UTF-8
+RoxygenNote: 7.3.2
+Depends: R (>= 4.1.0)
+Imports: jsonlite, stats, utils
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
